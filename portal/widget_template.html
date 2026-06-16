@@ -1,0 +1,103 @@
+<!--
+  Service Portal Widget: External Approval Request
+  Widget ID: ext_approval_widget
+  sys_id:    9c260a01c3e90b541c70bf0d05013161
+  Page:      ext_approval  (https://dev388586.service-now.com/sp?id=ext_approval&request_id={sys_id})
+-->
+<div class="ext-approval-container">
+  <div ng-if="!data.request" class="alert alert-warning text-center" style="margin-top:40px;">
+    <h4>Request Not Found</h4>
+    <p>No approval request found with the provided ID.</p>
+  </div>
+
+  <div ng-if="data.request" class="panel panel-default" style="max-width:900px;margin:30px auto;">
+    <div class="panel-heading" style="padding:20px;">
+      <div class="row">
+        <div class="col-sm-8">
+          <h2 style="margin:0 0 8px 0;">{{data.request.title}}</h2>
+          <small class="text-muted">{{data.request.source_system}} &bull; Ref: {{data.request.external_id}}</small>
+        </div>
+        <div class="col-sm-4 text-right">
+          <span class="label label-lg" ng-class="{
+            'label-default': data.request.status === 'pending',
+            'label-info':    data.request.status === 'in_progress',
+            'label-success': data.request.status === 'approved',
+            'label-danger':  data.request.status === 'rejected'
+          }" style="font-size:14px;padding:6px 14px;">
+            {{data.request.status.toUpperCase().replace('_',' ')}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" style="padding:24px;">
+
+      <!-- HTML or plain description -->
+      <div ng-if="data.request.description_html" ng-bind-html="c.safeHtml" style="margin-bottom:20px;"></div>
+      <div ng-if="!data.request.description_html && data.request.description" style="margin-bottom:20px;">
+        {{data.request.description}}
+      </div>
+
+      <!-- Result banners -->
+      <div ng-if="data.request.status === 'approved'" class="alert alert-success">
+        <strong>Approved</strong> &mdash; {{data.request.decision_comments}}
+        <span ng-if="data.request.decision_date" class="text-muted"> &bull; {{data.request.decision_date}}</span>
+      </div>
+      <div ng-if="data.request.status === 'rejected'" class="alert alert-danger">
+        <strong>Rejected</strong> &mdash; {{data.request.decision_comments}}
+        <span ng-if="data.request.decision_date" class="text-muted"> &bull; {{data.request.decision_date}}</span>
+      </div>
+
+      <!-- Start button (only when pending) -->
+      <div ng-if="data.request.status === 'pending'" style="margin-bottom:24px;">
+        <button class="btn btn-primary btn-lg" ng-click="c.startApproval()" ng-disabled="c.starting">
+          <span ng-if="!c.starting">Start Approval Process</span>
+          <span ng-if="c.starting"><i class="fa fa-spinner fa-spin"></i> Starting...</span>
+        </button>
+      </div>
+
+      <!-- Stages -->
+      <h4 style="margin-top:24px;border-bottom:1px solid #eee;padding-bottom:8px;">Approval Stages</h4>
+      <div ng-repeat="stage in data.stages" class="stage-block"
+           style="margin-bottom:16px;padding:16px;border:1px solid #ddd;border-radius:4px;"
+           ng-class="{
+             'border-info':    stage.status==='active',
+             'border-success': stage.status==='approved',
+             'border-danger':  stage.status==='rejected'
+           }">
+        <div class="row">
+          <div class="col-sm-8">
+            <strong>Stage {{stage.order}}</strong>
+            <span ng-if="stage.label"> &mdash; {{stage.label}}</span>
+            <span class="text-muted small"> ({{stage.type}})</span>
+          </div>
+          <div class="col-sm-4 text-right">
+            <span class="badge" ng-class="{
+              'bg-secondary': stage.status==='pending',
+              'bg-info':      stage.status==='active',
+              'bg-success':   stage.status==='approved',
+              'bg-danger':    stage.status==='rejected',
+              'bg-warning':   stage.status==='cancelled'
+            }">{{stage.status.toUpperCase()}}</span>
+          </div>
+        </div>
+        <ul class="list-unstyled" style="margin-top:12px;margin-bottom:0;">
+          <li ng-repeat="approver in stage.approvers"
+              style="padding:6px 0;border-top:1px solid #f5f5f5;">
+            <i class="fa fa-user text-muted" style="margin-right:6px;"></i>
+            <strong>{{approver.name}}</strong>
+            <span ng-if="approver.emp_num" class="text-muted small"> ({{approver.emp_num}})</span>
+            <span class="pull-right">
+              <span ng-if="approver.status==='approved'" class="text-success"><i class="fa fa-check"></i> Approved</span>
+              <span ng-if="approver.status==='rejected'" class="text-danger"><i class="fa fa-times"></i> Rejected</span>
+              <span ng-if="approver.status==='pending'"  class="text-muted"><i class="fa fa-clock-o"></i> Pending</span>
+              <span ng-if="approver.status==='cancelled'" class="text-muted"><i class="fa fa-ban"></i> Cancelled</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div ng-if="c.error" class="alert alert-danger" style="margin-top:16px;">{{c.error}}</div>
+    </div>
+  </div>
+</div>

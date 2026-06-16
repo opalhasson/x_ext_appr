@@ -1,0 +1,18 @@
+{
+  "table": "x_ext_appr_request",
+  "label": "External Approval Request",
+  "scope": "x_ext_appr",
+  "fields": [
+    {"element": "u_title",             "label": "Title",             "type": "string",         "max_length": 255},
+    {"element": "u_description",       "label": "Description",       "type": "string",         "max_length": 4000},
+    {"element": "u_description_html",  "label": "Description HTML",  "type": "html",           "max_length": 65535},
+    {"element": "u_source_system",     "label": "Source System",     "type": "string",         "max_length": 100},
+    {"element": "u_external_id",       "label": "External ID",       "type": "string",         "max_length": 255},
+    {"element": "u_callback_url",      "label": "Callback URL",      "type": "url",            "max_length": 1000},
+    {"element": "u_status",            "label": "Status",            "type": "string",         "max_length": 40,
+     "choices": ["pending", "in_progress", "approved", "rejected"]},
+    {"element": "u_current_stage",     "label": "Current Stage",     "type": "integer"},
+    {"element": "u_decision_date",     "label": "Decision Date",     "type": "glide_date_time"},
+    {"element": "u_decision_comments", "label": "Decision Comments", "type": "string",         "max_length": 1000}
+  ]
+}

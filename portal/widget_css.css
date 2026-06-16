@@ -1,0 +1,10 @@
+.ext-approval-container { padding: 20px; }
+.stage-block.border-info    { border-color: #5bc0de !important; background: #f0faff; }
+.stage-block.border-success { border-color: #5cb85c !important; background: #f0fff0; }
+.stage-block.border-danger  { border-color: #d9534f !important; background: #fff5f5; }
+.badge { padding: 5px 10px; border-radius: 4px; font-size: 11px; }
+.bg-secondary { background: #777;    color: #fff; }
+.bg-info      { background: #5bc0de; color: #fff; }
+.bg-success   { background: #5cb85c; color: #fff; }
+.bg-danger    { background: #d9534f; color: #fff; }
+.bg-warning   { background: #f0ad4e; color: #fff; }

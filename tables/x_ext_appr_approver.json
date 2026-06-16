@@ -1,0 +1,15 @@
+{
+  "table": "x_ext_appr_approver",
+  "label": "External Approval Approver",
+  "scope": "x_ext_appr",
+  "fields": [
+    {"element": "u_stage",         "label": "Stage",           "type": "reference",      "reference": "x_ext_appr_stage"},
+    {"element": "u_request",       "label": "Request",         "type": "reference",      "reference": "x_ext_appr_request"},
+    {"element": "u_approver",      "label": "Approver",        "type": "reference",      "reference": "sys_user"},
+    {"element": "u_approver_name", "label": "Employee Number", "type": "string",         "max_length": 100},
+    {"element": "u_status",        "label": "Status",          "type": "string",         "max_length": 40,
+     "choices": ["pending", "approved", "rejected", "cancelled"]},
+    {"element": "u_decision_date", "label": "Decision Date",   "type": "glide_date_time"},
+    {"element": "u_comments",      "label": "Comments",        "type": "string",         "max_length": 2000}
+  ]
+}

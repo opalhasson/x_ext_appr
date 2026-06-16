@@ -1,0 +1,14 @@
+{
+  "table": "x_ext_appr_stage",
+  "label": "External Approval Stage",
+  "scope": "x_ext_appr",
+  "fields": [
+    {"element": "u_request",     "label": "Request",     "type": "reference", "reference": "x_ext_appr_request"},
+    {"element": "u_stage_order", "label": "Stage Order", "type": "integer"},
+    {"element": "u_stage_type",  "label": "Stage Type",  "type": "string", "max_length": 40,
+     "choices": ["sequential", "parallel"]},
+    {"element": "u_label",       "label": "Label",       "type": "string", "max_length": 255},
+    {"element": "u_status",      "label": "Status",      "type": "string", "max_length": 40,
+     "choices": ["pending", "active", "approved", "rejected", "cancelled"]}
+  ]
+}
