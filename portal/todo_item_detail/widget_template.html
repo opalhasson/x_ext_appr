@@ -1,0 +1,61 @@
+<div class="todo-detail-card" ng-if="!c.data.error">
+
+  <!-- Config-driven title -->
+  <h4 class="todo-detail-title">{{c.data.title}}</h4>
+
+  <!-- Linked record (number - short_description as blue link) -->
+  <div ng-if="c.data.recordLink" class="todo-record-link-row">
+    <a ng-href="{{c.data.recordLink.url}}" class="todo-record-link">
+      {{c.data.recordLink.text}}
+    </a>
+  </div>
+
+  <!-- number  |  Overdue X days (or status) -->
+  <div class="todo-subtitle-row">
+    <span class="todo-number" ng-if="c.data.subtitle.number">{{c.data.subtitle.number}}</span>
+    <span class="todo-overdue" ng-if="c.data.subtitle.overdue">
+      <i class="fa fa-exclamation-circle"></i> {{c.data.subtitle.overdue}}
+    </span>
+    <span class="todo-status-text" ng-if="!c.data.subtitle.overdue && c.data.subtitle.status">
+      {{c.data.subtitle.status}}
+    </span>
+  </div>
+
+  <!-- Extra detail fields beyond the first two -->
+  <div ng-if="c.data.extraFields.length > 0" class="todo-extra-fields">
+    <div ng-repeat="f in c.data.extraFields" class="todo-field-row">
+      <span class="todo-field-label">{{f.label}}:</span>
+      <span class="todo-field-value">{{f.value}}</span>
+    </div>
+  </div>
+
+  <!-- Approval section: question + textarea + buttons -->
+  <div ng-if="c.data.isApproval && !c.data.isPosted" class="todo-approval-section">
+    <p class="todo-approval-question">{{c.data.approvalQuestion}}</p>
+    <textarea class="form-control todo-comments"
+              rows="4"
+              ng-model="c.comments"
+              placeholder="${If you are rejecting the request, provide the reason here.}">
+    </textarea>
+    <div class="todo-action-buttons">
+      <button class="btn btn-default" ng-click="c.onAction('rejected')">
+        ${Reject}
+      </button>
+      <button class="btn btn-primary" ng-click="c.onAction('approved')">
+        ${Approve}
+      </button>
+    </div>
+  </div>
+
+  <!-- Post-action confirmation -->
+  <div ng-if="c.data.isApproval && c.data.isPosted" class="todo-posted">
+    <i class="fa fa-check-circle text-success"></i>
+    <strong>{{c.data.postedCaption}}</strong>
+    <span ng-if="c.data.postedComment" class="todo-posted-comment"> — {{c.data.postedComment}}</span>
+  </div>
+
+</div>
+
+<div class="alert alert-danger m-t" ng-if="c.data.error">
+  <i class="fa fa-exclamation-triangle m-r-xs"></i> {{c.data.error}}
+</div>

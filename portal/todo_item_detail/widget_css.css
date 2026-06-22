@@ -1,0 +1,75 @@
+.todo-detail-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 24px 28px 28px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.todo-detail-title {
+  font-size: 1.05em;
+  font-weight: 400;
+  color: #333;
+  margin: 0 0 10px;
+}
+
+.todo-record-link-row {
+  margin-bottom: 6px;
+}
+
+.todo-record-link {
+  color: #337ab7;
+  font-size: 0.93em;
+  text-decoration: none;
+  word-break: break-word;
+}
+.todo-record-link:hover { text-decoration: underline; }
+
+.todo-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.87em;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.todo-number { font-weight: 600; color: #333; }
+
+.todo-overdue { color: #c0392b; }
+
+.todo-status-text { color: #777; }
+
+.todo-extra-fields { margin-bottom: 18px; }
+
+.todo-field-row {
+  font-size: 0.9em;
+  margin-bottom: 5px;
+}
+.todo-field-label { font-weight: 600; color: #555; margin-right: 5px; }
+.todo-field-value  { color: #333; }
+
+.todo-approval-section { margin-top: 4px; }
+
+.todo-approval-question {
+  font-size: 0.93em;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.todo-comments {
+  margin-bottom: 16px;
+  resize: vertical;
+}
+
+.todo-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-posted {
+  margin-top: 16px;
+  font-size: 0.95em;
+  color: #333;
+}
+.todo-posted-comment { color: #666; }
